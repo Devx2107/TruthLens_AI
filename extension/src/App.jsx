@@ -56,7 +56,7 @@ function App() {
     try {
       const response = await fetch(`${__API_ORIGIN__}/analyze`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token.trim()}` },
-        body: JSON.stringify({ text: claim }), signal: AbortSignal.timeout(45000),
+        body: JSON.stringify({ text: claim }), signal: AbortSignal.timeout(120000),
       })
       const data = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(data.error || 'Analysis failed. Please try again.')

@@ -4,6 +4,7 @@ services:
     name: truthlens-api
     runtime: docker
     rootDir: extension
+    plan: free
     healthCheckPath: /health
     envVars:
       - key: GEMINI_API_KEY
