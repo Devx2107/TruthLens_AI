@@ -21,10 +21,12 @@ def main() -> None:
     project = urlparse(url)
     website = urlparse(site)
     if not (project.scheme == "https" and project.hostname and project.hostname.endswith(".supabase.co")
+            and not project.username and not project.password and project.port in (None, 443)
             and project.path in ("", "/") and not project.query and not project.fragment
-            and website.scheme == "https" and website.hostname and key):
+            and website.scheme == "https" and website.hostname and not website.username
+            and not website.password and not website.query and not website.fragment and key):
         sys.exit("Set VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY and TRUTHLENS_WEB_APP_URL to production values.")
-    if "service_role" in key.lower() or "gemini" in key.lower():
+    if "service_role" in key.lower() or "gemini" in key.lower() or key.startswith("sb_secret_"):
         sys.exit("Only the public Supabase anon key may be packaged.")
     if key.startswith("eyJ"):
         try:
@@ -36,6 +38,10 @@ def main() -> None:
     if TARGET.exists():
         shutil.rmtree(TARGET)
     shutil.copytree(SOURCE, TARGET, ignore=shutil.ignore_patterns("README.md", "options.*", "content.css"))
+    manifest_path = TARGET / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["host_permissions"] = [f"https://{project.hostname}/*"]
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     config = TARGET / "config.js"
     config.write_text(
         "globalThis.TRUTHLENS_CONFIG = " + json.dumps({

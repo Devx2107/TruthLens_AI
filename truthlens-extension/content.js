@@ -28,7 +28,7 @@
     header.appendChild(element("span", "TruthLens AI"));
     const close = element("button", "×");
     close.type = "button";
-    close.addEventListener("click", () => { host.style.display = "none"; clearInterval(timer); });
+    close.addEventListener("click", () => { activeRequest = null; host.style.display = "none"; clearInterval(timer); });
     header.appendChild(close);
     card.appendChild(header);
     const main = document.createElement("main");

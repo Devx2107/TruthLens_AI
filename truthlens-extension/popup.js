@@ -63,12 +63,13 @@ scanButton.addEventListener("click", () => {
     /^(https?:\/\/|www\.)/i.test(value) ? "url" : "text");
 });
 pageButton.addEventListener("click", async () => {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.url || !/^https?:\/\//i.test(tab.url)) {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.url && /^https?:\/\//i.test(tab.url)) { scan(tab.url, "url"); return; }
     status.textContent = "This page cannot be scanned. Open a public HTTP or HTTPS webpage.";
-    return;
+  } catch {
+    status.textContent = "Could not read the current page. Try pasting its URL instead.";
   }
-  scan(tab.url, "url");
 });
 document.getElementById("web").addEventListener("click", () => {
   const url = globalThis.TRUTHLENS_CONFIG.webAppUrl;

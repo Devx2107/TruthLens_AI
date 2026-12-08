@@ -49,9 +49,19 @@ class ExtensionBuildTests(unittest.TestCase):
             manifest = json.loads(archive.read("manifest.json"))
             config = archive.read("config.js").decode()
             self.assertEqual(manifest["action"]["default_popup"], "popup.html")
+            self.assertEqual(manifest["host_permissions"], ["https://project.supabase.co/*"])
             self.assertIn("https://truthlens.example", config)
             self.assertNotIn("__SUPABASE", config)
             self.assertNotIn("SERVICE_ROLE", config)
+
+    def test_rejects_secret_key_and_url_credentials(self):
+        settings = dict(VITE_SUPABASE_URL="https://project.supabase.co",
+                        VITE_SUPABASE_ANON_KEY="sb_secret_do_not_ship",
+                        TRUTHLENS_WEB_APP_URL="https://truthlens.example")
+        self.assertNotEqual(self.run_build(**settings).returncode, 0)
+        settings["VITE_SUPABASE_ANON_KEY"] = "public-test-key"
+        settings["VITE_SUPABASE_URL"] = "https://user:pass@project.supabase.co"
+        self.assertNotEqual(self.run_build(**settings).returncode, 0)
 
 
 if __name__ == "__main__":

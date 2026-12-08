@@ -1,3 +1,4 @@
 {
+  "outputDirectory": "dist/web",
   "rewrites": [{ "source": "/scan/:id", "destination": "/index.html" }]
 }
