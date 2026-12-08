@@ -1,0 +1,15 @@
+# Deploy as a Render Blueprint. Secret values are supplied in the dashboard.
+services:
+  - type: web
+    name: truthlens-api
+    runtime: docker
+    rootDir: extension
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ACCESS_TOKEN_HASHES
+        sync: false
+      - key: EXTENSION_ID
+        sync: false
+
