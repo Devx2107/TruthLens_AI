@@ -98,7 +98,15 @@ TruthLens is distributed primarily as a Chromium extension with a companion web 
 
 Apply both migrations in order: `202606290001_truthlens.sql`, then `202608230001_privacy_defaults.sql`. The second migration makes old public scan pages private, so existing public links stop resolving until shared again. Deploy the `analyze` Edge Function with `GEMINI_API_KEY`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`; optionally set `GEMINI_MODEL`. Keep the Gemini and service-role keys server-side.
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for the web build. The web build is written to `dist/web`, separately from the extension package. Deploy the static web build to Vercel; `vercel.json` selects `dist/web` and rewrites direct `/scan/:id` visits to the app. Set the production site URL and allowed magic-link redirect origin in Supabase Auth.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for the web build. The web build is written to `dist/web`, separately from the extension package.
+
+### Host the web app on Render
+
+The included `render.yaml` defines a Render static site and rewrites `/scan/*` to the app so shared links can load directly. After committing and pushing the file, create a Blueprint in Render from this repository and enter your existing TruthLens project's `VITE_SUPABASE_URL` and public `VITE_SUPABASE_ANON_KEY` when prompted. These values are embedded in the browser build: never enter the service-role key or Gemini key as `VITE_` variables. Render's Node version is pinned to 22.16.0. Review the planned resources before applying.
+
+In the existing TruthLens Supabase project, add the deployed Render URL to the Auth redirect URL allowlist and configure the site URL as appropriate for your existing deployments. The Gemini key stays in the Supabase Edge Function secrets. Hosting on Render does not itself deploy the Edge Function, run migrations, change existing Supabase projects, or publish the browser extension. Check the status and impact of the privacy migration above before applying it; existing links may be affected.
+
+Vercel remains an alternative: `vercel.json` selects `dist/web` and rewrites direct `/scan/:id` visits to the app.
 
 Set the same public Supabase values and `TRUTHLENS_WEB_APP_URL=https://your-site.example` when running `npm run extension:build`. The script produces `dist/truthlens-extension.zip` and an unpacked directory. Install the latter locally through Chrome or Edge's **Load unpacked** to smoke-test popup, current-page, right-click, and web navigation flows. The configured ZIP can then be submitted through your own store account.
 

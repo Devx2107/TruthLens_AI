@@ -10,11 +10,19 @@
   <main>
     <label for="input">Text or URL</label>
     <textarea id="input" maxlength="10000" placeholder="Paste a claim or link"></textarea>
+    <p class="hint">Press Ctrl+Enter (or ⌘+Enter) to scan.</p>
     <button id="scan">Scan input</button>
     <button id="page" class="secondary">Scan current page</button>
     <p>Scanning sends the text or page URL to the TruthLens service and Google Gemini. Results can be wrong; verify important claims.</p>
     <p id="status" role="status"></p>
     <section id="result" hidden></section>
+    <section class="history" aria-labelledby="history-title">
+      <div class="history-heading"><h2 id="history-title">Recent scans</h2><button id="clear-history" type="button" class="history-clear" hidden>Clear history</button></div>
+      <p class="hint">Saved on this device only, separate from web account history.</p>
+      <p id="history-message" class="hint" role="status"></p>
+      <ul id="history-list" class="history-list"></ul>
+      <div id="clear-confirm" class="clear-confirm" hidden><p>Remove all recent extension scans from this device?</p><button id="confirm-clear" type="button">Yes, clear history</button><button id="cancel-clear" type="button" class="secondary">Cancel</button></div>
+    </section>
     <div class="footer"><button id="web" class="link">Open web app ↗</button></div>
   </main>
   <script src="config.js"></script><script src="popup.js"></script>
