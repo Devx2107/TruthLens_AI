@@ -1,6 +1,6 @@
 # TruthLens browser extension
 
-The toolbar popup scans pasted text, links, and the current HTTP(S) webpage. Select text on a page and use **Check with TruthLens AI** in the right-click menu for an in-page result. The popup links to the companion web app.
+The toolbar popup scans pasted text, links, and the current HTTP(S) webpage. Press Ctrl+Enter (or Command+Enter) to scan the input. Select text on a page and use **Check with TruthLens AI** in the right-click menu for an in-page result. Reopen up to 20 recent scans or clear extension history from the popup. The popup links to the companion web app.
 
 Production users install the configured ZIP created by `npm run extension:build`. The source folder contains configuration placeholders and cannot contact a backend directly. Recent extension results stay in `chrome.storage.local`; web account history is separate.
 

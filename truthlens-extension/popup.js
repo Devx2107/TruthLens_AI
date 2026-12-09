@@ -3,14 +3,53 @@ const status = document.getElementById("status");
 const resultNode = document.getElementById("result");
 const scanButton = document.getElementById("scan");
 const pageButton = document.getElementById("page");
+const historyList = document.getElementById("history-list");
+const historyMessage = document.getElementById("history-message");
+const clearHistory = document.getElementById("clear-history");
+const clearConfirm = document.getElementById("clear-confirm");
 let generation = 0;
 let countdownTimer;
+let historyGeneration = 0;
 
 function item(tag, value, className) {
   const node = document.createElement(tag);
   node.textContent = String(value ?? "");
   if (className) node.className = className;
   return node;
+}
+
+async function refreshHistory() {
+  const current = ++historyGeneration;
+  try {
+    const { recentScans } = await chrome.storage.local.get("recentScans");
+    if (current !== historyGeneration) return;
+    const scans = Array.isArray(recentScans) ? recentScans.filter(scan => scan && typeof scan.id === "string" && typeof scan.input === "string" && Number.isFinite(scan.credibilityScore) && Array.isArray(scan.warnings) && Array.isArray(scan.claims)) : [];
+    historyList.replaceChildren();
+    clearHistory.hidden = scans.length === 0;
+    historyMessage.textContent = scans.length ? "" : "No recent scans yet.";
+    for (const scan of scans.slice(0, 20)) {
+      const row = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "history-item";
+      const title = item("span", scan.input, "history-title");
+      const score = item("span", `${scan.credibilityScore}/100`, "history-score");
+      button.append(title, score);
+      button.addEventListener("click", () => {
+        if (scanButton.disabled) return;
+        clearInterval(countdownTimer);
+        clearConfirm.hidden = true;
+        status.textContent = "Showing a saved scan. Run it again for an updated assessment.";
+        input.value = scan.input;
+        render(scan);
+        resultNode.scrollIntoView({ block: "nearest" });
+      });
+      row.appendChild(button);
+      historyList.appendChild(row);
+    }
+  } catch {
+    if (current === historyGeneration) historyMessage.textContent = "Recent scans could not be loaded.";
+  }
 }
 
 function render(result) {
@@ -62,6 +101,28 @@ scanButton.addEventListener("click", () => {
   scan(/^www\./i.test(value) ? `https://${value}` : value,
     /^(https?:\/\/|www\.)/i.test(value) ? "url" : "text");
 });
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !scanButton.disabled) {
+    event.preventDefault();
+    scanButton.click();
+  }
+});
+clearHistory.addEventListener("click", () => { clearConfirm.hidden = false; });
+document.getElementById("cancel-clear").addEventListener("click", () => { clearConfirm.hidden = true; clearHistory.focus(); });
+document.getElementById("confirm-clear").addEventListener("click", async () => {
+  const button = document.getElementById("confirm-clear");
+  button.disabled = true;
+  try {
+    await chrome.storage.local.remove("recentScans");
+    clearConfirm.hidden = true;
+    await refreshHistory();
+  } catch { historyMessage.textContent = "Could not clear recent scans. Please try again."; }
+  finally { button.disabled = false; }
+});
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.recentScans) void refreshHistory();
+});
+void refreshHistory();
 pageButton.addEventListener("click", async () => {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });

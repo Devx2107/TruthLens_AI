@@ -1,0 +1,17 @@
+services:
+  - type: web
+    runtime: static
+    name: truthlens-web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist/web
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+    routes:
+      - type: rewrite
+        source: /scan/*
+        destination: /index.html
