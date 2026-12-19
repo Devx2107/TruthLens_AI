@@ -4,7 +4,7 @@ const lastRequest = new Map();
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll().then(() =>
-    chrome.contextMenus.create({ id: "truthlens-check", title: 'Check with TruthLens AI: "%s"', contexts: ["selection"] }));
+    chrome.contextMenus.create({ id: "truthlens-check", title: 'Check with TruthLens AI (Groq / Google, 18+, public text only): "%s"', contexts: ["selection"] }));
 });
 
 function config() {
@@ -26,22 +26,28 @@ function validInput(input, inputType) {
   }
 }
 
-async function analyze(input, inputType) {
-  validInput(input, inputType);
+async function post(payload) {
   const { supabaseUrl, supabaseAnonKey } = config();
-  const response = await fetch(`${supabaseUrl}/functions/v1/analyze`, {
+  const response = await fetch(`${supabaseUrl}/functions/v1/analyse`, {
     method: "POST",
-    signal: AbortSignal.timeout(30000),
+    signal: AbortSignal.timeout(payload.action === "research" ? 35000 : 90000),
+    cache: "no-store",
     headers: { Authorization: `Bearer ${supabaseAnonKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ mode: "single", input, inputType })
+    body: JSON.stringify(payload)
   });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     const error = new Error(typeof body.error === "string" ? body.error : `Scan failed (${response.status}).`);
     error.retryAfterSeconds = body.retryAfterSeconds;
+    error.status = response.status;
     throw error;
   }
-  const result = await response.json();
+  return response.json();
+}
+
+async function analyze(input, inputType) {
+  validInput(input, inputType);
+  const result = await post({ mode: "single", input, inputType });
   if (!result || typeof result.id !== "string" || !Number.isFinite(result.credibilityScore) ||
       !Array.isArray(result.claims) || !Array.isArray(result.warnings)) {
     throw new Error("The analysis server returned an invalid result.");
@@ -49,12 +55,28 @@ async function analyze(input, inputType) {
   try {
     const stored = await chrome.storage.local.get("recentScans");
     const history = Array.isArray(stored.recentScans) ? stored.recentScans : [];
-    await chrome.storage.local.set({ recentScans: [result, ...history.filter(item => item.id !== result.id)].slice(0, 20) });
+    const recentScans = [result, ...history.filter(item => item.id !== result.id)].slice(0, 20)
+      .map(scan => {
+        const saved = { ...scan };
+        delete saved.evidence;
+        return saved;
+      });
+    await chrome.storage.local.set({ recentScans });
   } catch { /* Storage failure should not hide a successful scan. */ }
   return result;
 }
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (message?.type === "TRUTHLENS_RESEARCH") {
+    if (typeof message.input !== "string" || !message.input.trim() || message.input.length > 500) {
+      sendResponse({ status: 400 });
+      return;
+    }
+    post({ action: "research", input: message.input })
+      .then(data => sendResponse({ data }))
+      .catch(error => sendResponse({ status: error.status || 503 }));
+    return true;
+  }
   if (message?.type !== "TRUTHLENS_ANALYZE") return;
   analyze(message.input, message.inputType)
     .then(result => sendResponse({ result }))
@@ -67,7 +89,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   const requestId = crypto.randomUUID();
   lastRequest.set(tab.id, requestId);
   try {
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["research.js", "content.js"] });
     await chrome.tabs.sendMessage(tab.id, { type: "TRUTHLENS_LOADING", requestId });
     const result = await analyze(info.selectionText, "text");
     if (lastRequest.get(tab.id) === requestId) {

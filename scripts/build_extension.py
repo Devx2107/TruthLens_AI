@@ -20,13 +20,15 @@ def main() -> None:
     site = os.environ.get("TRUTHLENS_WEB_APP_URL", "").rstrip("/")
     project = urlparse(url)
     website = urlparse(site)
+    local_website = (os.environ.get("TRUTHLENS_ALLOW_LOCAL_WEB") == "1"
+                     and website.scheme == "http" and website.hostname in ("localhost", "127.0.0.1"))
     if not (project.scheme == "https" and project.hostname and project.hostname.endswith(".supabase.co")
             and not project.username and not project.password and project.port in (None, 443)
             and project.path in ("", "/") and not project.query and not project.fragment
-            and website.scheme == "https" and website.hostname and not website.username
+            and (website.scheme == "https" or local_website) and website.hostname and not website.username
             and not website.password and not website.query and not website.fragment and key):
         sys.exit("Set VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY and TRUTHLENS_WEB_APP_URL to production values.")
-    if "service_role" in key.lower() or "gemini" in key.lower() or key.startswith("sb_secret_"):
+    if "service_role" in key.lower() or "gemini" in key.lower() or key.startswith(("sb_secret_", "gsk_", "tvly-", "AIza", "xai-")):
         sys.exit("Only the public Supabase anon key may be packaged.")
     if key.startswith("eyJ"):
         try:

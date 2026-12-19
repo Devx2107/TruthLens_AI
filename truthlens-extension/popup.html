@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>TruthLens AI</title>
+  <base target="_blank">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -11,9 +12,10 @@
     <label for="input">Text or URL</label>
     <textarea id="input" maxlength="10000" placeholder="Paste a claim or link"></textarea>
     <p class="hint">Press Ctrl+Enter (or ⌘+Enter) to scan.</p>
+    <p>For ages 18+. Scanning sends selected text, pasted input or the current URL and public page excerpt to TruthLens and Groq when configured. Google Fact Check Tools may receive claims. Avoid private or sensitive data. Live source checks are optional.</p>
     <button id="scan">Scan input</button>
     <button id="page" class="secondary">Scan current page</button>
-    <p>Scanning sends the text or page URL to the TruthLens service and Google Gemini. Results can be wrong; verify important claims.</p>
+    <p>Results can be wrong. Verify important claims. <a id="privacy" class="verification-link" rel="noopener noreferrer" hidden>Privacy policy ↗</a></p>
     <p id="status" role="status"></p>
     <section id="result" hidden></section>
     <section class="history" aria-labelledby="history-title">
@@ -25,6 +27,6 @@
     </section>
     <div class="footer"><button id="web" class="link">Open web app ↗</button></div>
   </main>
-  <script src="config.js"></script><script src="popup.js"></script>
+  <script src="config.js"></script><script src="research.js"></script><script src="popup.js"></script>
 </body>
 </html>

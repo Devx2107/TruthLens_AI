@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy policy · TruthLens AI</title>
+  <style>
+    body{margin:3rem auto;padding:0 1.25rem;max-width:43rem;background:#0b1324;color:#e2e8f0;font:1rem/1.65 system-ui,sans-serif}
+    h1,h2{line-height:1.2;color:white}h2{margin-top:2rem;font-size:1.25rem}a{color:#67e8f9}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/">TruthLens AI</a>
+    <h1>Privacy policy</h1>
+    <p>This policy covers the TruthLens AI web app and Chrome extension published by Dev Manchanda. Use public information only. The service is for adults aged 18 and older. Keep sensitive, personal and confidential information out of scans, including URL parameters.</p>
+    <h2>What a scan sends</h2>
+    <p>When you choose to scan, TruthLens sends your pasted text, selected text or page URL to our Supabase backend. For URL scans, it requests the public page from the publisher to extract text and metadata. The extension reads the active tab URL on request and displays selection results on that page. It does not monitor your browsing history.</p>
+    <p>When configured, the backend sends input and public page excerpts to Groq for analysis. It can also send up to three extracted claims to Google Fact Check Tools for published reviews. See <a href="https://console.groq.com/docs/your-data">Groq’s data practices</a>.</p>
+    <h2>Optional research and external links</h2>
+    <p>Choosing Check sources sends search terms from the displayed claim to English Wikipedia, or the claim to Tavily when web search is configured. Groq may receive the claim and retrieved excerpts to compare them. Review the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">Wikimedia privacy policy</a> and <a href="https://www.tavily.com/privacy">Tavily privacy policy</a> before using these services.</p>
+    <p>TruthLens excludes live findings and published reviews from saved histories, public shares and downloads. TruthLens does not track which sources you open.</p>
+    <p>Manual Google or Google News search links send the displayed query when opened. Other links open the source website. Those sites apply their own privacy policies.</p>
+    <h2>Storage and controls</h2>
+    <p>The extension keeps up to 20 recent scans on your device. Use Clear history in the popup to remove them. The web app stores up to 40 local scans and a theme preference. Clearing site data removes those copies. Optional email sign-in uses Supabase Auth and saves scans to your account. Sharing a scan explicitly publishes its input, page details and model analysis to anyone with the link.</p>
+    <p>For repeat scans the backend can cache inputs and initial analysis for seven days. Expiration stops reuse and does not itself delete the database row. We use a hashed network address and request counts for rate limits. Hosting providers may process network addresses and operational logs. Clearing local data does not remove server records or public links.</p>
+    <p>TruthLens uses scan data to provide and protect these features. We do not sell data or use it for advertising. To request access or deletion of server records, contact <a href="mailto:manchandadeva@gmail.com">manchandadeva@gmail.com</a> with your account email or shared link. Avoid including sensitive scan text.</p>
+  </main>
+</body>
+</html>

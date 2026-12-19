@@ -25,7 +25,7 @@ class ExtensionBuildTests(unittest.TestCase):
 
     def run_build(self, **settings):
         env = os.environ.copy()
-        for name in ("VITE_SUPABASE_URL", "VITE_SUPABASE_ANON_KEY", "TRUTHLENS_WEB_APP_URL"):
+        for name in ("VITE_SUPABASE_URL", "VITE_SUPABASE_ANON_KEY", "TRUTHLENS_WEB_APP_URL", "TRUTHLENS_ALLOW_LOCAL_WEB"):
             env.pop(name, None)
         env.update(settings)
         return subprocess.run([sys.executable, str(self.root / "scripts" / "build_extension.py")],
@@ -45,6 +45,11 @@ class ExtensionBuildTests(unittest.TestCase):
             names = set(archive.namelist())
             self.assertIn("popup.html", names)
             self.assertIn("background.js", names)
+            self.assertIn("research.js", names)
+            self.assertIn('src="research.js"', archive.read("popup.html").decode())
+            self.assertIn('["research.js", "content.js"]', archive.read("background.js").decode())
+            for secret in ("GEMINI_API_KEY", "GROQ_API_KEY", "TAVILY_API_KEY"):
+                self.assertNotIn(secret, archive.read("research.js").decode())
             self.assertNotIn("options.html", names)
             manifest = json.loads(archive.read("manifest.json"))
             config = archive.read("config.js").decode()
@@ -59,8 +64,21 @@ class ExtensionBuildTests(unittest.TestCase):
                         VITE_SUPABASE_ANON_KEY="sb_secret_do_not_ship",
                         TRUTHLENS_WEB_APP_URL="https://truthlens.example")
         self.assertNotEqual(self.run_build(**settings).returncode, 0)
+        for secret in ("gsk_example", "tvly-example", "AIzaExample"):
+            settings["VITE_SUPABASE_ANON_KEY"] = secret
+            self.assertNotEqual(self.run_build(**settings).returncode, 0)
         settings["VITE_SUPABASE_ANON_KEY"] = "public-test-key"
         settings["VITE_SUPABASE_URL"] = "https://user:pass@project.supabase.co"
+        self.assertNotEqual(self.run_build(**settings).returncode, 0)
+
+    def test_local_web_requires_explicit_development_flag(self):
+        settings = dict(VITE_SUPABASE_URL="https://project.supabase.co",
+                        VITE_SUPABASE_ANON_KEY="public-test-key",
+                        TRUTHLENS_WEB_APP_URL="http://127.0.0.1:5173")
+        self.assertNotEqual(self.run_build(**settings).returncode, 0)
+        settings["TRUTHLENS_ALLOW_LOCAL_WEB"] = "1"
+        self.assertEqual(self.run_build(**settings).returncode, 0)
+        settings["TRUTHLENS_WEB_APP_URL"] = "http://example.com"
         self.assertNotEqual(self.run_build(**settings).returncode, 0)
 
 

@@ -1,7 +1,7 @@
 export type InputKind = 'text' | 'url';
 export type AnalysisMode = 'single' | 'batch';
 export type RiskLevel = 'Low' | 'Medium' | 'High';
-export type AnalysisEngine = 'gemini' | 'heuristic';
+export type AnalysisEngine = 'groq' | 'gemini' | 'heuristic';
 
 export interface SourceCredibility {
   domain: string;
@@ -18,7 +18,12 @@ export interface ClaimAnalysis {
   rationale: string;
 }
 
+export interface FactCheckReview { claim: string; publisher: string; rating: string; url: string; date: string }
+export interface ClaimAssessment { claimIndex: number; status: 'reviewed' | 'no_match' | 'unavailable' | 'not_searched'; reviews: FactCheckReview[] }
+
 export interface AnalysisResult {
+  researchAvailable?: boolean;
+  evidence?: { status: 'available' | 'unavailable'; factChecks: FactCheckReview[]; claimAssessments?: ClaimAssessment[]; factCheckStatus: 'available' | 'unavailable'; checkedAt: string };
   id: string;
   input: string;
   inputType: InputKind;

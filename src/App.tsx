@@ -90,8 +90,8 @@ function ModeButton({
       onClick={onClick}
       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${
         active
-          ? 'border-cyan-400/40 bg-cyan-400/15 text-cyan-50 shadow-[0_10px_30px_rgba(34,211,238,0.2)]'
-          : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
+          ? 'border-cyan-400/40 bg-cyan-400/15 text-cyan-900 dark:text-cyan-50 shadow-[0_10px_30px_rgba(34,211,238,0.2)]'
+          : 'border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-950 dark:hover:text-white'
       }`}
     >
       {icon}
@@ -402,7 +402,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.2),_transparent_28%),linear-gradient(180deg,_#020617_0%,_#081122_45%,_#0b1324_100%)] text-slate-100">
+    <div className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.16),_transparent_28%),linear-gradient(180deg,_#f0f9ff_0%,_#f8fafc_45%,_#eef2ff_100%)] text-slate-900 dark:bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.2),_transparent_28%),linear-gradient(180deg,_#020617_0%,_#081122_45%,_#0b1324_100%)] dark:text-slate-100">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.06)_1px,transparent_1px)] bg-[size:28px_28px] opacity-30" />
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -412,17 +412,17 @@ function App() {
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-5 pb-24 sm:px-6 lg:px-8">
-        <header className="relative z-30 mb-6 flex flex-col gap-4 rounded-[2rem] border border-white/10 bg-white/5 p-4 shadow-[0_20px_80px_rgba(15,23,42,0.18)] backdrop-blur-xl sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <header className="relative z-30 mb-6 flex flex-col gap-4 rounded-[2rem] border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 p-4 shadow-[0_20px_80px_rgba(15,23,42,0.18)] backdrop-blur-xl sm:p-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-slate-950 shadow-lg shadow-cyan-500/20">
               <Shield className="h-7 w-7" />
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-cyan-200/80">TruthLens AI</p>
-              <h1 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
+              <p className="text-xs uppercase tracking-[0.35em] text-cyan-800 dark:text-cyan-200/80">TruthLens AI</p>
+              <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                 Smarter misinformation scans that feel alive.
               </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-700 dark:text-slate-300">
                 Paste text, links, or batches of headlines. TruthLens breaks claims apart, scores credibility, and keeps a shareable record of every scan.
               </p>
             </div>
@@ -432,13 +432,13 @@ function App() {
             <button
               type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 px-4 py-2 text-sm font-semibold text-slate-900 dark:text-white transition hover:bg-slate-100 dark:hover:bg-white/10"
             >
               {theme === 'dark' ? <SunMedium className="h-4 w-4" /> : <MoonStar className="h-4 w-4" />}
               {theme === 'dark' ? 'Light mode' : 'Dark mode'}
             </button>
 
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-100">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-800 dark:text-emerald-100">
               <Bot className="h-4 w-4" />
               {hasSupabaseConfig ? 'Supabase ready' : 'Demo mode'}
             </span>
@@ -449,8 +449,8 @@ function App() {
                 onClick={() => setAccountOpen((open) => !open)}
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition ${
                   session
-                    ? 'border-cyan-400/40 bg-cyan-400/15 text-cyan-50'
-                    : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+                    ? 'border-cyan-400/40 bg-cyan-400/15 text-cyan-900 dark:text-cyan-50'
+                    : 'border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
                 }`}
                 aria-label="Account"
               >
@@ -458,28 +458,28 @@ function App() {
               </button>
 
               {accountOpen && (
-                <div className="absolute right-0 z-20 mt-2 w-80 rounded-[1.5rem] border border-white/10 bg-slate-950/95 p-4 shadow-[0_20px_60px_rgba(15,23,42,0.4)] backdrop-blur-xl">
+                <div className="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-[1.5rem] border border-slate-300 bg-white/95 p-4 shadow-[0_20px_60px_rgba(15,23,42,0.2)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/95 dark:shadow-[0_20px_60px_rgba(15,23,42,0.4)]">
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.35em] text-cyan-200/70">Account</p>
-                      <h2 className="mt-1 text-sm font-bold text-white">History and sync</h2>
+                      <p className="text-xs uppercase tracking-[0.35em] text-cyan-800 dark:text-cyan-200/70">Account</p>
+                      <h2 className="mt-1 text-sm font-bold text-slate-900 dark:text-white">History and sync</h2>
                     </div>
-                    <History className="h-5 w-5 text-cyan-200" />
+                    <History className="h-5 w-5 text-cyan-700 dark:text-cyan-200" />
                   </div>
 
                   {supabase ? (
                     <div className="mt-4 space-y-4">
-                      <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-white/5">
                         {session ? (
                           <div className="flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-white">{session.email || session.id}</p>
-                              <p className="text-xs text-slate-400">Signed in with Supabase Auth</p>
+                              <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{session.email || session.id}</p>
+                              <p className="text-xs text-slate-600 dark:text-slate-400">Signed in with Supabase Auth</p>
                             </div>
                             <button
                               type="button"
                               onClick={() => void signOut()}
-                              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+                              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
                             >
                               <LogOut className="h-4 w-4" />
                               Sign out
@@ -492,12 +492,12 @@ function App() {
                               value={email}
                               onChange={(event) => setEmail(event.target.value)}
                               placeholder="you@example.com"
-                              className="w-full rounded-2xl border border-white/10 bg-slate-950/30 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-400/40"
+                              className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-cyan-400/40 dark:border-white/10 dark:bg-slate-950/30 dark:text-white"
                             />
                             <button
                               type="button"
                               onClick={() => void signIn()}
-                              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5"
+                              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 dark:bg-white dark:text-slate-950"
                             >
                               <LogIn className="h-4 w-4" />
                               Email me a sign-in link
@@ -505,15 +505,15 @@ function App() {
                           </div>
                         )}
 
-                        {authMessage && <p className="mt-3 text-sm text-slate-300">{authMessage}</p>}
+                        {authMessage && <p className="mt-3 text-sm text-slate-700 dark:text-slate-300">{authMessage}</p>}
                       </div>
 
-                      <p className="text-sm leading-6 text-slate-400">
+                      <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">
                         Signed-in users can sync their scan history to Supabase. Everyone else keeps a local history in the browser.
                       </p>
                     </div>
                   ) : (
-                    <p className="mt-4 text-sm leading-6 text-slate-400">
+                    <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-400">
                       Add your Supabase environment variables to enable sign-in, synced history, and public scan pages.
                     </p>
                   )}
@@ -524,10 +524,10 @@ function App() {
         </header>
 
         <main className="flex flex-1 flex-col gap-6">
-          {shareUrl && <div className="glass-panel rounded-2xl p-4 text-sm text-white" role="status">
+          {shareUrl && <div className="glass-panel rounded-2xl p-4 text-sm text-slate-900 dark:text-white" role="status">
             Public link: <a className="break-all text-cyan-300 underline" href={shareUrl}>{shareUrl}</a>
           </div>}
-          {route.kind === 'scan' && error && <p className="rounded-2xl border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-100" role="alert">{error}</p>}
+          {route.kind === 'scan' && error && <p className="rounded-2xl border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-900 dark:text-rose-100" role="alert">{error}</p>}
           <section className="space-y-6">
             {route.kind === 'scan' ? (
               <div className="glass-panel rounded-[2rem] p-5 sm:p-6">
@@ -537,7 +537,7 @@ function App() {
                     window.history.pushState({}, '', '/');
                     setRoute({ kind: 'home' });
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-white/10 hover:text-white dark:text-slate-200"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-950 dark:hover:text-white dark:text-slate-200"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Back to scanner
@@ -547,14 +547,14 @@ function App() {
                   {currentResult ? (
                     <ResultCard result={currentResult} onCopyLink={copyShareLink} />
                   ) : notFound ? (
-                    <div className="rounded-[1.75rem] border border-dashed border-white/10 bg-white/5 p-8 text-center">
-                      <p className="text-xl font-bold text-white">This scan was not found or has not been shared.</p>
-                      <p className="mt-2 text-sm text-slate-300">
+                    <div className="rounded-[1.75rem] border border-dashed border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 p-8 text-center">
+                      <p className="text-xl font-bold text-slate-900 dark:text-white">This scan was not found or has not been shared.</p>
+                      <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
                         Ask the scanner to use Share & copy link, then open the published URL.
                       </p>
                     </div>
                   ) : (
-                    <div className="rounded-[1.75rem] border border-white/10 bg-white/5 p-8 text-center text-slate-300">
+                    <div className="rounded-[1.75rem] border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 p-8 text-center text-slate-700 dark:text-slate-300">
                       Loading scan...
                     </div>
                   )}
@@ -583,7 +583,7 @@ function App() {
                         value={batchInput}
                         onChange={(event) => setBatchInput(event.target.value)}
                         placeholder={'Headline one\nHeadline two\nhttps://example.com/story'}
-                        className="min-h-44 w-full rounded-[1.5rem] border border-white/10 bg-slate-950/30 px-4 py-4 text-base leading-7 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/20"
+                        className="min-h-44 w-full rounded-[1.5rem] border border-slate-300/80 dark:border-white/10 bg-white/80 dark:bg-slate-950/30 px-4 py-4 text-base leading-7 text-slate-900 dark:text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/20"
                         disabled={loading}
                       />
                     ) : (
@@ -595,12 +595,13 @@ function App() {
                             ? 'https://news.example.com/story'
                             : 'Hot water cures all viruses. Share immediately!'
                         }
-                        className="min-h-44 w-full rounded-[1.5rem] border border-white/10 bg-slate-950/30 px-4 py-4 text-base leading-7 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/20"
+                        className="min-h-44 w-full rounded-[1.5rem] border border-slate-300/80 dark:border-white/10 bg-white/80 dark:bg-slate-950/30 px-4 py-4 text-base leading-7 text-slate-900 dark:text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/20"
                         disabled={loading}
                       />
                     )}
                   </div>
 
+                  <p className="mt-3 text-xs text-slate-600 dark:text-slate-300">For users 18 and older. Analysis sends input and public page excerpts to TruthLens and Groq when configured, and extracted claims to Google Fact Check Tools when enabled. Keep personal, sensitive and confidential data out of scans. Live source checks are optional.</p>
                   <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <button
                       type="submit"
@@ -624,7 +625,7 @@ function App() {
                         setBatchInput(example.batch);
                         setError(null);
                       }}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 px-5 py-3 text-sm font-semibold text-slate-900 dark:text-white transition hover:bg-slate-100 dark:hover:bg-white/10"
                     >
                       <Sparkles className="h-4 w-4" />
                       Load examples
@@ -632,10 +633,10 @@ function App() {
                   </div>
 
                   {error && (
-                    <div className="mt-4 rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">
+                    <div className="mt-4 rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-900 dark:text-rose-100">
                       <p>{error}</p>
                       {retryAfterSeconds > 0 && (
-                        <p className="mt-1 text-rose-100/80">
+                        <p className="mt-1 text-rose-800 dark:text-rose-100/80">
                           Try again in {Math.floor(retryAfterSeconds / 60)}:{String(retryAfterSeconds % 60).padStart(2, '0')}.
                         </p>
                       )}
@@ -649,15 +650,15 @@ function App() {
                   <div className="glass-panel rounded-[2rem] p-5 sm:p-6">
                     <div className="mb-4 flex items-center justify-between gap-4">
                       <div>
-                        <p className="text-xs uppercase tracking-[0.35em] text-cyan-200/70">Batch results</p>
-                        <h2 className="mt-1 text-xl font-bold text-white">{batchResults.length} items scanned</h2>
+                        <p className="text-xs uppercase tracking-[0.35em] text-cyan-800 dark:text-cyan-200/70">Batch results</p>
+                        <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">{batchResults.length} items scanned</h2>
                       </div>
-                      <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm font-semibold text-slate-300">
-                        {batchResults.filter((scan) => scan.engine === 'gemini').length} AI backed
+                      <span className="rounded-full border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 px-3 py-1 text-sm font-semibold text-slate-700 dark:text-slate-300">
+                        {batchResults.filter((scan) => scan.engine !== 'heuristic').length} AI backed
                       </span>
                     </div>
                     <div className="space-y-4">
-                      {batchErrors.map((item) => <p key={item.index} className="rounded-2xl border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-100">
+                      {batchErrors.map((item) => <p key={item.index} className="rounded-2xl border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-900 dark:text-rose-100">
                         Item {item.index + 1}: {item.error}{item.retryAfterSeconds && retryAfterSeconds > 0 ? ` Try again in ${retryAfterSeconds}s.` : ''}
                       </p>)}
                       {batchResults.map((scan) => (
@@ -665,14 +666,14 @@ function App() {
                           key={scan.id}
                           type="button"
                           onClick={() => openScan(scan.id)}
-                          className="w-full rounded-[1.5rem] border border-white/10 bg-white/5 p-4 text-left transition hover:-translate-y-0.5 hover:bg-white/10"
+                          className="w-full rounded-[1.5rem] border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 p-4 text-left transition hover:-translate-y-0.5 hover:bg-slate-100 dark:hover:bg-white/10"
                         >
                           <div className="flex items-center justify-between gap-4">
                             <div>
-                              <p className="font-semibold text-white">{scan.sourceTitle || scan.input}</p>
-                              <p className="mt-1 text-sm text-slate-400">{scan.summary}</p>
+                              <p className="font-semibold text-slate-900 dark:text-white">{scan.sourceTitle || scan.input}</p>
+                              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{scan.summary}</p>
                             </div>
-                            <span className="text-sm font-bold text-cyan-200">{scan.credibilityScore}/100</span>
+                            <span className="text-sm font-bold text-cyan-700 dark:text-cyan-200">{scan.credibilityScore}/100</span>
                           </div>
                         </button>
                       ))}
@@ -686,8 +687,8 @@ function App() {
           <section className="glass-panel rounded-[2rem] p-5 sm:p-6">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.35em] text-cyan-200/70">Recent</p>
-                  <h2 className="mt-1 text-xl font-bold text-white">Saved scans</h2>
+                  <p className="text-xs uppercase tracking-[0.35em] text-cyan-800 dark:text-cyan-200/70">Recent</p>
+                  <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">Saved scans</h2>
                 </div>
                 {!session && <button
                   type="button"
@@ -695,7 +696,7 @@ function App() {
                     saveLocalHistory([]);
                     setHistory([]);
                   }}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+                  className="rounded-full border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-950 dark:hover:text-white"
                 >
                   Clear local
                 </button>}
@@ -708,19 +709,19 @@ function App() {
                       key={scan.id}
                       type="button"
                       onClick={() => openScan(scan.id)}
-                      className="w-full rounded-2xl border border-white/10 bg-white/5 p-4 text-left transition hover:-translate-y-0.5 hover:bg-white/10"
+                      className="w-full rounded-2xl border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 p-4 text-left transition hover:-translate-y-0.5 hover:bg-slate-100 dark:hover:bg-white/10"
                     >
                       <div className="flex items-center justify-between gap-4">
                         <div className="min-w-0">
-                          <p className="truncate font-semibold text-white">{scan.sourceTitle || scan.input}</p>
-                          <p className="mt-1 truncate text-sm text-slate-400">{scan.summary}</p>
+                          <p className="truncate font-semibold text-slate-900 dark:text-white">{scan.sourceTitle || scan.input}</p>
+                          <p className="mt-1 truncate text-sm text-slate-600 dark:text-slate-400">{scan.summary}</p>
                         </div>
-                        <span className="text-sm font-bold text-cyan-200">{scan.credibilityScore}</span>
+                        <span className="text-sm font-bold text-cyan-700 dark:text-cyan-200">{scan.credibilityScore}</span>
                       </div>
                     </button>
                   ))
                 ) : (
-                  <div className="rounded-2xl border border-dashed border-white/10 bg-white/5 p-5 text-sm text-slate-400">
+                  <div className="rounded-2xl border border-dashed border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/5 p-5 text-sm text-slate-600 dark:text-slate-400">
                     No scans yet. Run one and we’ll keep it here.
                   </div>
                 )}
@@ -728,11 +729,11 @@ function App() {
             </section>
 
             <section className="glass-panel rounded-[2rem] p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Upload className="h-4 w-4 text-cyan-200" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                <Upload className="h-4 w-4 text-cyan-700 dark:text-cyan-200" />
                 What’s new
               </div>
-              <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-300">
+              <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
                 <li>URL mode fetches page metadata before scoring.</li>
                 <li>Batch mode scans multiple lines in one go.</li>
                 <li>Results show confidence, claim breakdowns, and shareable cards.</li>
@@ -747,34 +748,34 @@ function App() {
             footerVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 pointer-events-none'
           }`}
         >
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 border-t border-white/10 bg-slate-950/90 px-4 py-3 text-xs text-slate-400 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <div className="flex items-center gap-2 font-semibold text-slate-300">
-              <Shield className="h-3.5 w-3.5 text-cyan-200" />
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 border-t border-slate-300 bg-white/95 px-4 py-3 text-xs text-slate-700 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/90 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300">
+              <Shield className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-200" />
               TruthLens AI
             </div>
 
             <nav className="flex flex-wrap items-center gap-4">
-              <a href="/privacy" className="transition hover:text-white">
+              <a href="/privacy.html" className="transition hover:text-slate-950 dark:hover:text-white">
                 Privacy Policy
               </a>
-              <a href="/terms" className="transition hover:text-white">
+              <a href="/terms" className="transition hover:text-slate-950 dark:hover:text-white">
                 Terms
               </a>
-              <a href="mailto:hello@truthlens.ai" className="transition hover:text-white">
+              <a href="mailto:manchandadeva@gmail.com" className="transition hover:text-slate-950 dark:hover:text-white">
                 Contact
               </a>
               <a
                 href="https://github.com/Devx2107/TruthLens_AI"
                 target="_blank"
                 rel="noreferrer"
-                className="transition hover:text-white"
+                className="transition hover:text-slate-950 dark:hover:text-white"
               >
                 GitHub
               </a>
               <button
                 type="button"
                 onClick={() => void copyText(window.location.origin)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 <Copy className="h-3 w-3" />
                 Copy app URL

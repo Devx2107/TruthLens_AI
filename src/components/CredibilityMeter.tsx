@@ -15,11 +15,11 @@ export default function CredibilityMeter({ score, confidence, riskLevel }: Credi
     <div className="space-y-4">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Credibility score</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-slate-600 dark:text-slate-400">Model estimate</p>
           <p className="mt-1 text-4xl font-black text-slate-950 dark:text-white">{score}</p>
         </div>
         <div className="text-right">
-          <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Confidence</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-slate-600 dark:text-slate-400">Model confidence</p>
           <p className="mt-1 text-xl font-semibold text-slate-700 dark:text-slate-200">{confidence}%</p>
         </div>
       </div>

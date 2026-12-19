@@ -1,5 +1,5 @@
 import type { AnalysisResult } from '../types';
-import { isAnalysisResult } from './analyze';
+import { isAnalysisResult, savedScan } from './analyze';
 
 const HISTORY_KEY = 'truthlens.history.v1';
 const THEME_KEY = 'truthlens.theme.v1';
@@ -26,7 +26,7 @@ export function loadLocalHistory() {
 }
 
 export function saveLocalHistory(scans: AnalysisResult[]) {
-  writeJson(HISTORY_KEY, scans.slice(0, 40));
+  writeJson(HISTORY_KEY, scans.slice(0, 40).map(savedScan));
 }
 
 export function saveLocalScan(scan: AnalysisResult) {
@@ -41,7 +41,9 @@ export function getLocalScan(scanId: string) {
 }
 
 export function getThemePreference(): ThemeMode {
-  return readJson<ThemeMode>(THEME_KEY, 'dark') === 'light' ? 'light' : 'dark';
+  const saved = readJson<unknown>(THEME_KEY, null);
+  if (saved === 'light' || saved === 'dark') return saved;
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export function saveThemePreference(theme: ThemeMode) {

@@ -35,7 +35,7 @@ export function isAnalysisResult(value: unknown): value is AnalysisResult {
     typeof scan.credibilityScore === 'number' && Number.isFinite(scan.credibilityScore) && scan.credibilityScore >= 0 && scan.credibilityScore <= 100 &&
     typeof scan.confidence === 'number' && Number.isFinite(scan.confidence) && scan.confidence >= 0 && scan.confidence <= 100 &&
     (scan.riskLevel === 'Low' || scan.riskLevel === 'Medium' || scan.riskLevel === 'High') &&
-    (scan.engine === 'gemini' || scan.engine === 'heuristic') &&
+    (scan.engine === 'groq' || scan.engine === 'gemini' || scan.engine === 'heuristic') &&
     Array.isArray(scan.claims) && scan.claims.every((claim) => claim && typeof claim.claim === 'string' &&
       typeof claim.score === 'number' && Number.isFinite(claim.score) &&
       typeof claim.confidence === 'number' && Number.isFinite(claim.confidence) &&
@@ -109,7 +109,7 @@ function localAnalyzeOne(input: string, inputType: InputKind): AnalysisResult {
         ? 'Demo mode analyzed the URL string because the live analysis API was unavailable.'
         : 'Demo mode analyzed the text locally because the live analysis API was unavailable.',
     explanation:
-      'Connect Supabase and Gemini for the full analysis pipeline. This local fallback keeps the interface usable during setup.',
+      'Connect Supabase and Groq for the full analysis pipeline. This local fallback keeps the interface usable during setup.',
     warnings:
       inputType === 'url'
         ? ['URL previews require the live backend to fetch and summarize the page.']
@@ -120,16 +120,17 @@ function localAnalyzeOne(input: string, inputType: InputKind): AnalysisResult {
   };
 }
 
-async function postToEdgeFunction(payload: AnalyzeRequest) {
+async function postToEdgeFunction(payload: AnalyzeRequest | { action: 'research'; input: string; mode?: never }) {
   if (!hasSupabaseConfig) {
     throw new Error('Supabase is not configured');
   }
 
   const { data } = await supabase!.auth.getSession();
   const token = data.session?.access_token ?? import.meta.env.VITE_SUPABASE_ANON_KEY;
-  const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/analyze`, {
+  const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/analyse`, {
     method: 'POST',
-    signal: AbortSignal.timeout(payload.mode === 'batch' ? 300000 : 35000),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(payload.mode === 'batch' ? 600000 : 90000),
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
@@ -151,7 +152,11 @@ async function postToEdgeFunction(payload: AnalyzeRequest) {
     throw new AnalyzeRequestError(message, response.status, retryAfterSeconds);
   }
 
-  return response.json() as Promise<AnalysisResult | BatchAnalysisResponse>;
+  return response.json() as Promise<unknown>;
+}
+
+export function researchClaim(input: string) {
+  return postToEdgeFunction({ action: 'research', input });
 }
 
 export async function analyzeRequest(payload: AnalyzeRequest): Promise<AnalysisResult | BatchAnalysisResponse> {
@@ -169,7 +174,7 @@ export async function analyzeRequest(payload: AnalyzeRequest): Promise<AnalysisR
     const kind = detectInputKind(text, payload.inputType);
     return localAnalyzeOne(text, kind);
   }
-  const response = await postToEdgeFunction(payload);
+  const response = await postToEdgeFunction(payload) as AnalysisResult | BatchAnalysisResponse;
   if ('results' in response) {
     if (!Array.isArray(response.results) || !response.results.every(isAnalysisResult) || !Array.isArray(response.errors)) {
       throw new AnalyzeRequestError('The analysis server returned an invalid batch response.', 502);
@@ -198,6 +203,11 @@ export async function fetchPublicScan(scanId: string) {
   return isAnalysisResult(data.payload) ? data.payload : null;
 }
 
+// Live provider responses are for display only, including the review metadata.
+export function savedScan(result: AnalysisResult): AnalysisResult {
+  return { ...result, evidence: undefined };
+}
+
 export async function saveAnalysisForUser(result: AnalysisResult, userId: string) {
   if (!supabase) {
     return;
@@ -209,7 +219,7 @@ export async function saveAnalysisForUser(result: AnalysisResult, userId: string
     input_kind: result.inputType,
     input_text: result.input,
     input_url: result.sourceUrl,
-    payload: result,
+    payload: savedScan(result),
     created_at: result.createdAt,
   };
 
@@ -224,7 +234,7 @@ export async function publishScan(result: AnalysisResult): Promise<string> {
     throw new AnalyzeRequestError('Supabase is not configured, so this scan cannot be shared yet.', 503);
   }
 
-  const response = await postToEdgeFunction({ action: 'publish', scan: result }) as unknown as { ok?: boolean; scanId?: string };
+  const response = await postToEdgeFunction({ action: 'publish', scan: savedScan(result) }) as { ok?: boolean; scanId?: string };
   if (!response.ok || typeof response.scanId !== 'string') throw new Error('The server did not confirm publication.');
   return response.scanId;
 }

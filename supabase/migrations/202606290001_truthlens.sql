@@ -82,7 +82,7 @@ begin
       else public.analysis_rate_limits.window_started_at
     end,
     updated_at = v_now
-  returning window_started_at, request_count into v_window_start, v_count;
+  returning public.analysis_rate_limits.window_started_at, public.analysis_rate_limits.request_count into v_window_start, v_count;
 
   allowed := v_count <= p_limit;
   request_count := v_count;

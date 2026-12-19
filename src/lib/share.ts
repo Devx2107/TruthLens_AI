@@ -55,7 +55,7 @@ export function createShareSvg(result: AnalysisResult) {
     <circle cx="130" cy="560" r="200" fill="#38bdf8" fill-opacity="0.08" />
 
     <text x="80" y="110" fill="#f8fafc" font-size="44" font-family="Inter, system-ui, sans-serif" font-weight="700">TruthLens AI</text>
-    <text x="80" y="160" fill="#cbd5e1" font-size="24" font-family="Inter, system-ui, sans-serif">Credibility scan</text>
+    <text x="80" y="160" fill="#cbd5e1" font-size="24" font-family="Inter, system-ui, sans-serif">Unverified estimate · live evidence excluded</text>
 
     <rect x="80" y="200" width="240" height="220" rx="28" fill="#0f172a" fill-opacity="0.88" stroke="#1f2a44" stroke-width="2" />
     <text x="120" y="255" fill="#94a3b8" font-size="22" font-family="Inter, system-ui, sans-serif">Credibility</text>
